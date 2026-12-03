@@ -1,0 +1,26 @@
+# She Ships
+
+> She Ships is a free community for female developers in Manatee and Sarasota counties, Florida. It holds meetups, workshops and hack days in Bradenton, Lakewood Ranch and Sarasota, with some in Venice, Osprey and Nokomis. Everyone is welcome, from beginners to people with years of experience.
+
+She Ships is presented by Securipolis and Whelk Works and is part of ManaSota Tech Network. Joining is free and so are most events. If an event costs anything, the price is given up front. The group meets about once a month, and each event has its own place and time.
+
+## Pages
+
+- [Home](https://www.sheships.dev/): what the group is about, upcoming events and the sign-up form
+- [FAQ](https://www.sheships.dev/faq): who can join, cost, where and how often the group meets, what happens at a meetup, areas covered, and how to sponsor or speak
+- [Privacy Policy](https://www.sheships.dev/privacy): what the site collects and how it is used
+
+## Events
+
+- [She Ships on Luma](https://luma.com/sheships): the event calendar, details and registration
+
+## Contact
+
+- Madison Callahan: madison.callahan@securipolis.com
+- Tierney McFadden: tierney@whelkworks.com
+
+## Social
+
+- [Instagram](https://www.instagram.com/sheships.dev/)
+- [LinkedIn](https://www.linkedin.com/showcase/manasota-women-developers/)
+- [Facebook](https://www.facebook.com/1343293772200747)
