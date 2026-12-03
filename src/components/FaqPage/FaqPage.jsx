@@ -107,10 +107,10 @@ export default function FaqPage() {
     setMeta('description', DESCRIPTION)
     setMeta('og:title', TITLE, 'property')
     setMeta('og:description', DESCRIPTION, 'property')
-    setMeta('og:url', 'https://sheships.dev/faq', 'property')
+    setMeta('og:url', 'https://www.sheships.dev/faq', 'property')
     const canonical = document.head.querySelector('link[rel="canonical"]')
     const prevCanonical = canonical?.getAttribute('href')
-    canonical?.setAttribute('href', 'https://sheships.dev/faq')
+    canonical?.setAttribute('href', 'https://www.sheships.dev/faq')
     window.scrollTo(0, 0)
 
     document.getElementById('faq-ld-static')?.remove()

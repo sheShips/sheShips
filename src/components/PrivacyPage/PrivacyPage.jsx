@@ -9,7 +9,7 @@ const DESCRIPTION =
   'How She Ships and ManaSota Tech Network handle information on sheships.dev: analytics, cookies, Luma event registration and your privacy choices.'
 const UPDATED = 'November 23, 2026'
 const PRIVACY_EMAIL = 'privacy@manasotatech.org'
-const URL = 'https://sheships.dev/privacy'
+const URL = 'https://www.sheships.dev/privacy'
 
 function setMeta(name, content, attr = 'name') {
   let tag = document.head.querySelector(`meta[${attr}="${name}"]`)

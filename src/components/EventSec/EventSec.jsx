@@ -107,7 +107,7 @@ function useEventSchema(events) {
         location: event.location
           ? { '@type': 'Place', name: event.location, address: event.location }
           : { '@type': 'Place', name: 'Manatee and Sarasota counties' },
-        organizer: { '@id': 'https://sheships.dev/#org' },
+        organizer: { '@id': 'https://www.sheships.dev/#org' },
         url: event.url,
         description: 'A free She Ships event for women in tech in Manatee and Sarasota counties.',
       })),
