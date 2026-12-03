@@ -122,7 +122,9 @@ export function toEvent(raw) {
   const end = parseIcsDate(raw.DTEND)
   const endTime = end ? end.time : start.time + (start.allDay ? 86400000 : 0)
   const id = findEventId(raw)
-  const location = raw.LOCATION ? unescapeText(raw.LOCATION.value).split('\n')[0].trim() : ''
+  const fullLocation = raw.LOCATION ? unescapeText(raw.LOCATION.value).split('\n').map((line) => line.trim()).filter(Boolean) : []
+  const location = fullLocation[0] || ''
+  const address = /^https?:\/\//.test(location) ? '' : fullLocation.join(', ')
   return {
     id,
     title: raw.SUMMARY ? unescapeText(raw.SUMMARY.value).trim() : 'She Ships event',
@@ -131,6 +133,7 @@ export function toEvent(raw) {
     allDay: start.allDay,
     url: findUrl(raw, id),
     location: /^https?:\/\//.test(location) ? '' : location,
+    address,
   }
 }
 

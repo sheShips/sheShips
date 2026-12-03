@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
+import { EVENT_LD_ID, eventSchemaJson } from '../src/lib/eventSchema.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
@@ -56,6 +57,41 @@ async function render(context, path) {
   return result
 }
 
+async function readUpcoming() {
+  try {
+    const feed = JSON.parse(await readFile(resolve(root, 'src', 'generated', 'events.json'), 'utf8'))
+    if (!feed || !Array.isArray(feed.events)) return null
+    const now = Date.now()
+    return feed.events.filter((event) => Date.parse(event.end || event.start) > now)
+  } catch {
+    return null
+  }
+}
+
+function eventLine(event) {
+  const when = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  }).format(new Date(event.start))
+  const where = event.address || event.location
+  return `- [${event.title}](${event.url}): ${when}${where ? `, ${where}` : ''}`
+}
+
+async function writeLlms(events) {
+  if (!events || !events.length) return
+  const file = resolve(dist, 'llms.txt')
+  const text = await readFile(file, 'utf8')
+  const section = ['## Upcoming events', '', ...events.slice(0, 20).map(eventLine)].join('\n')
+  await writeFile(file, text.replace(/\n## Events\n/, `\n${section}\n\n## Events\n`))
+  console.log(`[prerender] listed ${Math.min(events.length, 20)} upcoming event(s) in dist/llms.txt`)
+}
+
 async function write(path, html) {
   const file = resolve(dist, path)
   await mkdir(dirname(file), { recursive: true })
@@ -75,8 +111,18 @@ try {
     return route.continue()
   })
 
+  const upcoming = await readUpcoming()
+  const eventsJson = eventSchemaJson(upcoming)
   const home = await render(context, '/')
-  await write('index.html', fillRoot(template, home.markup))
+  let homeHtml = template
+  if (eventsJson) {
+    homeHtml = replaceOnce(homeHtml, /<\/head>/, `  <script type="application/ld+json" id="${EVENT_LD_ID}">${eventsJson}</script>\n  </head>`, '</head>')
+    console.log(`[prerender] added Event schema for ${Math.min(upcoming.length, 20)} upcoming event(s)`)
+  } else {
+    console.log('[prerender] no upcoming events, so no Event schema')
+  }
+  await write('index.html', fillRoot(homeHtml, home.markup))
+  await writeLlms(upcoming)
 
   const faq = await render(context, '/faq')
   if (!faq.faqLd) throw new Error('prerender: FAQ page did not add its FAQPage data')

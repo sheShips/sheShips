@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
 
 permissions:
   contents: read
@@ -47,6 +49,7 @@ jobs:
             .well-known/**
             cgi-bin/**
       - name: Notify IndexNow
+        if: github.event_name != 'schedule'
         continue-on-error: true
         env:
           INDEXNOW_KEY: b3326a7d373ba7f2208fbbbdcfebffec

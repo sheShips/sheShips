@@ -155,11 +155,14 @@ function sheships_to_event($raw, $calendarUrl)
     }
 
     $location = '';
+    $address = '';
     if (isset($raw['LOCATION'])) {
-        $lines = explode("\n", sheships_unescape($raw['LOCATION']['value']));
-        $location = trim($lines[0]);
+        $lines = array_values(array_filter(array_map('trim', explode("\n", sheships_unescape($raw['LOCATION']['value']))), 'strlen'));
+        $location = isset($lines[0]) ? $lines[0] : '';
         if (preg_match('#^https?://#', $location)) {
             $location = '';
+        } else {
+            $address = implode(', ', $lines);
         }
     }
 
@@ -171,6 +174,7 @@ function sheships_to_event($raw, $calendarUrl)
         'allDay' => $start['allDay'],
         'url' => $url,
         'location' => $location,
+        'address' => $address,
         'endTime' => $endTime,
         'startTime' => $start['time'],
     );

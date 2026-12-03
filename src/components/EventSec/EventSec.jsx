@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { revealOnScroll } from '../../lib/motion'
 import { useGsap } from '../../hooks/useGsap'
 import { LUMA } from '../../lib/luma'
+import { EVENT_LD_ID, eventSchemaJson } from '../../lib/eventSchema'
 import logo from '../../assets/logo.png'
 import styles from './EventSec.module.css'
 
@@ -93,30 +94,20 @@ function useLumaCheckout(eventId) {
 
 function useEventSchema(events) {
   useEffect(() => {
-    if (!events || !events.length) return undefined
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': events.slice(0, 20).map((event) => ({
-        '@type': 'Event',
-        name: event.title,
-        startDate: event.start,
-        endDate: event.end,
-        eventStatus: 'https://schema.org/EventScheduled',
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        isAccessibleForFree: true,
-        location: event.location
-          ? { '@type': 'Place', name: event.location, address: event.location }
-          : { '@type': 'Place', name: 'Manatee and Sarasota counties' },
-        organizer: { '@id': 'https://www.sheships.dev/#org' },
-        url: event.url,
-        description: 'A free She Ships event for women in tech in Manatee and Sarasota counties.',
-      })),
+    if (events === null) return undefined
+    const json = eventSchemaJson(events)
+    let tag = document.getElementById(EVENT_LD_ID)
+    if (!json) {
+      tag?.remove()
+      return undefined
     }
-    const tag = document.createElement('script')
-    tag.type = 'application/ld+json'
-    tag.dataset.sheShipsEvents = ''
-    tag.textContent = JSON.stringify(data)
-    document.head.appendChild(tag)
+    if (!tag) {
+      tag = document.createElement('script')
+      tag.type = 'application/ld+json'
+      tag.id = EVENT_LD_ID
+      document.head.appendChild(tag)
+    }
+    tag.textContent = json
     return () => tag.remove()
   }, [events])
 }
