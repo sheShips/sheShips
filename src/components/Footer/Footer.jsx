@@ -9,6 +9,7 @@ import styles from './Footer.module.css'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/showcase/manasota-women-developers/'
 const INSTAGRAM_URL = 'https://www.instagram.com/sheships.dev/'
+const YOUTUBE_URL = 'https://www.youtube.com/@sheshipsmanasota'
 
 export default function Footer() {
   const scope = useRef(null)
@@ -90,6 +91,22 @@ export default function Footer() {
               </svg>
             </span>
             <span className={styles.socialLabel}>Instagram</span>
+          </a>
+          <a
+            className={styles.socialLink}
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="@sheshipsmanasota"
+          >
+            <span className={styles.dot}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="4" />
+                <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" />
+              </svg>
+            </span>
+            <span className={styles.socialLabel}>YouTube</span>
           </a>
         </nav>
 

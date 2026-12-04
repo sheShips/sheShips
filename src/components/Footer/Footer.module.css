@@ -90,6 +90,7 @@
 .socials {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: clamp(16px, 3vw, 26px);
 }
 
