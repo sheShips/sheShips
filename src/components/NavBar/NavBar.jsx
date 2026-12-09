@@ -10,7 +10,9 @@ const FILES = [
   { id: 'about',  name: 'readme', ext: '.md',   label: 'About' },
   { id: 'events', name: 'events', ext: '.json', label: 'Events' },
   { id: 'connect', name: 'connect', ext: '.md', label: 'Connect' },
+  { id: 'about-page', name: 'about', ext: '.md', label: 'About us', page: '/about' },
   { id: 'faq',    name: 'faq',    ext: '.md',   label: 'FAQ', page: '/faq' },
+  { id: 'volunteer', name: 'volunteer', ext: '.md', label: 'Volunteer', page: '/volunteer' },
 ]
 
 function FileIcon({ className }) {

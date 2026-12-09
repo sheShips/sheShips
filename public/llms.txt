@@ -7,7 +7,9 @@ She Ships is presented by Securipolis and Whelk Works and is part of ManaSota Te
 ## Pages
 
 - [Home](https://www.sheships.dev/): what the group is about, upcoming events and the sign-up form
+- [About](https://www.sheships.dev/about): who She Ships is for, where and how often the group meets, and photos from past events
 - [FAQ](https://www.sheships.dev/faq): who can join, cost, where and how often the group meets, what happens at a meetup, areas covered, and how to sponsor or speak
+- [Volunteer](https://www.sheships.dev/volunteer): ways to help run She Ships (hosting, speaking or teaching, photos and socials, venues and sponsors) and how to sign up
 - [Privacy Policy](https://www.sheships.dev/privacy): what the site collects and how it is used
 
 ## Events

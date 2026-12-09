@@ -5,7 +5,7 @@ import { nightFactor } from '../../lib/sky'
 import logo from '../../assets/logo.png'
 import styles from './LandingPage.module.css'
 
-const WAVES = [
+export const WAVES = [
   {
     key: 'wave1',
     speed: 0.14,

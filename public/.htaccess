@@ -11,8 +11,10 @@ RewriteCond %{HTTP_HOST} !^www\.sheships\.dev$ [NC]
 RewriteRule ^ https://www.sheships.dev%{REQUEST_URI} [L,R=301]
 
 <IfModule mod_rewrite.c>
+  RewriteRule ^about/?$ about/index.html [L]
   RewriteRule ^faq/?$ faq/index.html [L]
   RewriteRule ^privacy/?$ privacy/index.html [L]
+  RewriteRule ^volunteer/?$ volunteer/index.html [L]
 
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

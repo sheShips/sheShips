@@ -57,7 +57,7 @@ export function revealOnScroll(targets, { trigger, start = 'top 75%', y = 34, st
  * quickTo, and pointer events only fire while the cursor is over the
  * hero. Returns a cleanup function that removes every listener.
  */
-export function enableSailboat(boat, area, { ripples = [], maxTilt = 5, maxDrift = 12 } = {}) {
+export function enableSailboat(boat, area, { ripples = [], maxTilt = 5, maxDrift = 12, direction = -1 } = {}) {
   if (!boat || !area || prefersReducedMotion()) return () => {}
 
   const cleanups = []
@@ -98,7 +98,7 @@ export function enableSailboat(boat, area, { ripples = [], maxTilt = 5, maxDrift
       .to(boat, {
         duration: 1.3,
         ease: 'none',
-        keyframes: { rotation: [0, -8, 6, -2, 0], x: [0, -18, 14, -4, 0], easeEach: 'sine.inOut' },
+        keyframes: { rotation: [0, -8, 6, -2, 0].map((v) => -v * direction), x: [0, -18, 14, -4, 0].map((v) => -v * direction), easeEach: 'sine.inOut' },
       })
     ripples.forEach((ripple, i) => {
       // same as the landing ripple: stay hidden until it fires, fade up, fade out

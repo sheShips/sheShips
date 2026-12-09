@@ -1,0 +1,218 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(150px, 20vh, 190px) 0 clamp(90px, 12vh, 130px);
+  text-align: center;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(20, 113, 130, 0.5), rgba(11, 35, 49, 0) 70%),
+    radial-gradient(60% 40% at 85% 12%, rgba(253, 188, 105, 0.12), rgba(253, 188, 105, 0) 70%),
+    var(--deep-1);
+}
+
+.wheel {
+  position: absolute;
+  left: calc(50% - min(26vw, 300px));
+  top: 50%;
+  width: clamp(200px, 28vw, 360px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.3;
+  z-index: -1;
+  transition: transform 2s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wheel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wheel:hover,
+.wheel:focus-visible {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    transition: opacity 0.3s ease;
+  }
+}
+
+.heroCopy {
+  position: relative;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.heroCopy h1 {
+  font-size: var(--t-display);
+}
+
+.heroSub {
+  max-width: 620px;
+  color: var(--ink-soft);
+}
+
+.rolesSection {
+  padding-bottom: clamp(72px, 10vh, 110px);
+}
+
+.roles {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  background: rgba(20, 113, 130, 0.18);
+}
+
+.role h2 {
+  font-size: var(--t-h3);
+}
+
+.role p {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.signup {
+  background: var(--deep-2);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: clamp(72px, 11vh, 110px) 0;
+}
+
+.signupInner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+
+.signupCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signupCopy h2 {
+  font-size: var(--t-h2);
+}
+
+.signupCopy p {
+  color: var(--ink-soft);
+}
+
+.signupCopy a {
+  color: var(--sand);
+  font-weight: 700;
+}
+
+.small {
+  font-size: 0.9375rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 24px;
+  background: var(--deep-1);
+  border: 1px solid var(--hairline);
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.form input[type='text'],
+.form input[type='email'],
+.form textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(111, 199, 211, 0.4);
+  background: var(--deep-2);
+  color: var(--ink);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldset legend {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--sand);
+}
+
+.submit {
+  align-self: flex-start;
+  font-size: 1rem;
+  padding: 14px 28px;
+}
+
+.hint {
+  font-size: var(--t-small);
+  color: var(--ink-faint);
+}

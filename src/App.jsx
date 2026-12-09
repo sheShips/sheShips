@@ -11,6 +11,8 @@ import Footer from './components/Footer/Footer'
 import NotFound from './components/NotFound/NotFound'
 import FaqPage from './components/FaqPage/FaqPage'
 import PrivacyPage from './components/PrivacyPage/PrivacyPage'
+import AboutPage from './components/AboutPage/AboutPage'
+import VolunteerPage from './components/VolunteerPage/VolunteerPage'
 
 function Home() {
   const { hash } = useLocation()
@@ -48,8 +50,10 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/volunteer" element={<VolunteerPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
