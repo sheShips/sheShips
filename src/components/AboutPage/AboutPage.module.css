@@ -72,9 +72,20 @@
   .wave svg {
     animation: sway 14s ease-in-out infinite alternate;
   }
-  .wave2 svg { animation-duration: 17s; animation-delay: -4s; }
-  .wave3 svg { animation-duration: 20s; animation-delay: -9s; }
+  .wave1 svg { animation: none; }
+  .wave2 svg { animation: glide 9s ease-in-out infinite alternate; animation-delay: -3s; }
+  .wave3 svg { animation: glideBack 11s ease-in-out infinite alternate; animation-delay: -5s; }
   .wave4 svg { animation-duration: 23s; animation-delay: -2s; }
+}
+
+@keyframes glide {
+  from { transform: translateX(-6%); }
+  to   { transform: translateX(6%); }
+}
+
+@keyframes glideBack {
+  from { transform: translateX(6%); }
+  to   { transform: translateX(-6%); }
 }
 
 @keyframes sway {

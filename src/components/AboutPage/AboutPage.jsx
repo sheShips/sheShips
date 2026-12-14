@@ -181,7 +181,15 @@ export default function AboutPage() {
     const reduced = prefersReducedMotion()
     if (!reduced) {
       gsap.from(`.${styles.heroCopy} > *`, { y: 24, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' })
-      gsap.from(`.${styles.wave}`, { yPercent: 55, opacity: 0, duration: 1.3, stagger: 0.09, ease: 'power3.out' })
+      gsap.from(`.${styles.wave1}`, { yPercent: 55, opacity: 0, duration: 1.3, ease: 'power3.out' })
+      gsap.from(`.${styles.wave2}, .${styles.wave3}, .${styles.wave4}`, {
+        yPercent: 55,
+        opacity: 0,
+        duration: 1.3,
+        stagger: 0.09,
+        delay: 0.09,
+        ease: 'power3.out',
+      })
     }
     revealOnScroll(`.${styles.fact}`, { trigger: `.${styles.facts}`, start: 'top 80%', stagger: 0.14 })
     revealOnScroll(`.${styles.galleryHead} > *, .${styles.tile}, .${styles.cta}`, {
