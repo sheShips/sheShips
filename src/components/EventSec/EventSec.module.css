@@ -47,8 +47,16 @@ section.events {
   background: radial-gradient(120% 90% at 50% 40%, rgba(17, 54, 70, 0.72), rgba(11, 35, 49, 0.94));
 }
 
-.overlay .action {
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   margin-top: 8px;
+}
+
+.overlay .action {
+  width: auto;
 }
 
 .harbor {

@@ -169,13 +169,18 @@ export default function EventSec({ data = feed }) {
                   <path d="M0 8 C10 2 20 2 30 8 S50 14 60 8 S80 2 90 8 S110 14 120 8 V16 H0 Z" />
                 </svg>
               </div>
-              <h3 className={styles.emptyTitle}>No events yet!</h3>
+              <h3 className={styles.emptyTitle}>Nothing on the calendar right now.</h3>
               <p className={styles.emptyCopy}>
-                The next one is in the works. Sail over to our Luma so you don&rsquo;t miss a thing.
+                The next one&rsquo;s already in the works. Follow us on Luma to hear first, or see what we&rsquo;ve been up to.
               </p>
-              <a className={`btn ${styles.action}`} href={LUMA.calendarUrl} target="_blank" rel="noopener noreferrer">
-                Follow for the next event!
-              </a>
+              <div className={styles.emptyActions}>
+                <a className={`btn ${styles.action}`} href={LUMA.calendarUrl} target="_blank" rel="noopener noreferrer">
+                  Follow for the next event!
+                </a>
+                <a className={`btn btn-ghost ${styles.action}`} href="/about#gallery">
+                  See past events
+                </a>
+              </div>
             </div>
           ) : null}
         </div>

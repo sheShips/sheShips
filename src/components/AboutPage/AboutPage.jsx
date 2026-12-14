@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import NavBar from '../NavBar/NavBar'
 import Footer from '../Footer/Footer'
 import { WAVES } from '../LandingPage/LandingPage'
@@ -32,6 +32,8 @@ const FACTS = [
   },
 ]
 
+const VIDEO_ID = 'pal5pNCYsyg'
+
 const GALLERY = [
   {
     id: 'ship-it-webinar',
@@ -39,9 +41,10 @@ const GALLERY = [
     src: '/gallery/ship-it-webinar.jpg',
     alt: 'Ship It: Building Real Products with AI, the She Ships webinar cover',
     caption: 'Ship It: Building Real Products with AI · Webinar, Nov 18, 2026',
-    href: 'https://luma.com/pnxka6dd',
+    title: 'Ship It: Building Real Products with AI',
     cols: 3,
     rows: 6,
+    ratio: '1 / 1',
   },
   {
     id: 'ship-it-panel',
@@ -51,6 +54,7 @@ const GALLERY = [
     caption: 'Meet the panel: Liz Myers, Andrea Griffiths and Claudia Bolivar',
     cols: 3,
     rows: 6,
+    ratio: '4 / 5',
   },
   {
     id: 'meetup-group',
@@ -58,11 +62,10 @@ const GALLERY = [
     src: '/gallery/meetup-group.jpg',
     alt: 'Eight women from She Ships smiling together on a couch at a meetup',
     caption: 'She Ships meetup',
-    cols: 4,
-    rows: 5,
+    cols: 6,
+    rows: 7,
+    ratio: '4 / 3',
   },
-  { id: 'next-1', kind: 'future', label: 'Future photo', cols: 2, rows: 2 },
-  { id: 'next-2', kind: 'future', label: 'Future photo', cols: 2, rows: 3 },
 ]
 
 const SUN = { cx: Math.round(((44 + 12) / 124) * 1440), r: 46, show: 0.45, opacity: 0.55 }
@@ -101,7 +104,8 @@ function tileStyle(item) {
     '--rows': item.rows ?? pick([2, 2, 3]),
     '--x': `${Math.round((rand() - 0.5) * 12)}px`,
     '--y': `${Math.round((rand() - 0.5) * 22)}px`,
-    '--tilt': item.kind === 'future' ? '0deg' : `${Math.round((rand() - 0.5) * 30) / 10}deg`,
+    '--tilt': `${Math.round((rand() - 0.5) * 30) / 10}deg`,
+    '--ratio': item.ratio ?? '4 / 3',
   }
 }
 
@@ -129,6 +133,25 @@ function setMeta(name, content, attr = 'name') {
 
 export default function AboutPage() {
   const scope = useRef(null)
+  const closeRef = useRef(null)
+  const [playing, setPlaying] = useState(null)
+
+  useEffect(() => {
+    if (!playing) return undefined
+    const opener = document.activeElement
+    closeRef.current?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPlaying(null)
+    }
+    document.addEventListener('keydown', onKey)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+      opener?.focus?.()
+    }
+  }, [playing])
 
   useEffect(() => {
     const prevTitle = document.title
@@ -140,7 +163,14 @@ export default function AboutPage() {
     const canonical = document.head.querySelector('link[rel="canonical"]')
     const prevCanonical = canonical?.getAttribute('href')
     canonical?.setAttribute('href', URL)
-    window.scrollTo(0, 0)
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null
+    if (target) {
+      const go = () => target.scrollIntoView()
+      window.setTimeout(go, 60)
+      window.setTimeout(go, 600)
+      window.addEventListener('load', go, { once: true })
+    }
+    else window.scrollTo(0, 0)
     return () => {
       document.title = prevTitle
       if (prevCanonical) canonical?.setAttribute('href', prevCanonical)
@@ -243,7 +273,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className={styles.gallery}>
+        <section className={styles.gallery} id="gallery">
           <div className="wrap">
             <div className={styles.galleryHead}>
               <p className="eyebrow">Gallery</p>
@@ -257,23 +287,25 @@ export default function AboutPage() {
                     <figure className={styles.media}>
                       <img src={item.src} alt={item.alt} loading="lazy" />
                       {item.kind === 'video' ? (
-                        <a className={styles.play} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${item.caption}`}>
+                        <button
+                          type="button"
+                          className={styles.play}
+                          onClick={() => setPlaying(item)}
+                          aria-label={`Play ${item.title}`}
+                        >
                           <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="var(--sand)" strokeWidth="2.5" aria-hidden="true">
                             <circle cx="32" cy="32" r="29" fill="rgba(11, 35, 49, 0.55)" />
                             <path d="M26 21l18 11-18 11z" fill="var(--sand)" />
                           </svg>
-                        </a>
+                        </button>
                       ) : null}
                       <figcaption className={styles.caption}>{item.caption}</figcaption>
                     </figure>
-                  ) : (
-                    <span>{item.label}</span>
-                  )}
+                  ) : null}
                 </li>
               ))}
             </ul>
             <div className={styles.cta}>
-              <p>Your face could be next. Come to a meetup and be in the next round of photos.</p>
               <a className="btn" href="/#events">
                 See upcoming events
               </a>
@@ -281,6 +313,26 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      {playing ? (
+        <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={playing.title} onClick={() => setPlaying(null)}>
+          <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
+            <button type="button" className={styles.close} onClick={() => setPlaying(null)} aria-label="Close video" ref={closeRef}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <div className={styles.frame}>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0`}
+                title={playing.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            <p className={styles.lightboxCaption}>{playing.caption}</p>
+          </div>
+        </div>
+      ) : null}
       <Footer />
     </div>
   )

@@ -10,6 +10,8 @@ import styles from './Footer.module.css'
 const LINKEDIN_URL = 'https://www.linkedin.com/showcase/manasota-women-developers/'
 const INSTAGRAM_URL = 'https://www.instagram.com/sheships.dev/'
 const YOUTUBE_URL = 'https://www.youtube.com/@sheshipsmanasota'
+const FACEBOOK_URL = 'https://www.facebook.com/1343293772200747'
+const LINKEDIN_GROUP_URL = 'https://www.linkedin.com/groups/33350020/'
 
 export default function Footer() {
   const scope = useRef(null)
@@ -108,7 +110,25 @@ export default function Footer() {
             </span>
             <span className={styles.socialLabel}>YouTube</span>
           </a>
+          <a className={styles.socialLink} href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+            <span className={styles.dot}>
+              <svg viewBox="3 3.6 18 18" width="26" height="26" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"
+                />
+              </svg>
+            </span>
+            <span className={styles.socialLabel}>Facebook</span>
+          </a>
         </nav>
+
+        <a className={styles.groupLink} href={LINKEDIN_GROUP_URL} target="_blank" rel="noopener noreferrer">
+          Join the She Ships LinkedIn group
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
 
         <div className={styles.colophon}>
           <p>

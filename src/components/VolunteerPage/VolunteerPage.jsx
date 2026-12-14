@@ -113,7 +113,8 @@ function Wheel() {
 
 export default function VolunteerPage() {
   const scope = useRef(null)
-  const [angle, setAngle] = useState(0)
+  const wheelRef = useRef(null)
+  const spinRef = useRef({ angle: 0, velocity: 0, frame: 0, drag: null })
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [picked, setPicked] = useState([])
@@ -144,7 +145,78 @@ export default function VolunteerPage() {
     revealOnScroll(`.${styles.signupCopy} > *, .${styles.form}`, { trigger: `.${styles.signup}`, start: 'top 78%' })
   })
 
-  const spin = () => setAngle((a) => a + 450 + Math.round(Math.random() * 270))
+  const paint = () => {
+    const el = wheelRef.current
+    if (el) el.style.transform = `translate(-50%, -50%) rotate(${spinRef.current.angle}deg)`
+  }
+
+  const coast = () => {
+    const st = spinRef.current
+    cancelAnimationFrame(st.frame)
+    let last = performance.now()
+    const step = (now) => {
+      const dt = Math.min(now - last, 40)
+      last = now
+      st.angle += st.velocity * dt
+      st.velocity *= Math.pow(0.994, dt)
+      paint()
+      if (Math.abs(st.velocity) > 0.003) st.frame = requestAnimationFrame(step)
+    }
+    st.frame = requestAnimationFrame(step)
+  }
+
+  const pointerAngle = (event) => {
+    const box = wheelRef.current.getBoundingClientRect()
+    return (Math.atan2(event.clientY - (box.top + box.height / 2), event.clientX - (box.left + box.width / 2)) * 180) / Math.PI
+  }
+
+  const onPointerDown = (event) => {
+    const st = spinRef.current
+    cancelAnimationFrame(st.frame)
+    st.velocity = 0
+    st.drag = { last: pointerAngle(event), time: performance.now(), moved: 0 }
+    wheelRef.current.setPointerCapture(event.pointerId)
+  }
+
+  const onPointerMove = (event) => {
+    const st = spinRef.current
+    if (!st.drag) return
+    const now = performance.now()
+    const a = pointerAngle(event)
+    let delta = a - st.drag.last
+    if (delta > 180) delta -= 360
+    if (delta < -180) delta += 360
+    st.angle += delta
+    st.drag.moved += Math.abs(delta)
+    const dt = Math.max(now - st.drag.time, 1)
+    st.velocity = st.velocity * 0.6 + (delta / dt) * 0.4
+    st.drag.last = a
+    st.drag.time = now
+    paint()
+  }
+
+  const onPointerUp = () => {
+    const st = spinRef.current
+    if (!st.drag) return
+    const { moved, time } = st.drag
+    st.drag = null
+    if (moved < 4 || performance.now() - time > 90 || prefersReducedMotion()) {
+      st.velocity = 0
+      return
+    }
+    st.velocity = Math.max(-1.4, Math.min(1.4, st.velocity * 0.8))
+    coast()
+  }
+
+  const onKeyDown = (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    if (prefersReducedMotion()) return
+    spinRef.current.velocity = 0.6
+    coast()
+  }
+
+  useEffect(() => () => cancelAnimationFrame(spinRef.current.frame), [])
 
   const toggle = (item) =>
     setPicked((list) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]))
@@ -172,10 +244,15 @@ export default function VolunteerPage() {
           <div className={styles.sky} aria-hidden="true" />
           <button
             type="button"
+            ref={wheelRef}
             className={styles.wheel}
-            onClick={spin}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onKeyDown={onKeyDown}
             aria-label="Spin the ship's wheel"
-            style={{ transform: `translate(-50%, -50%) rotate(${angle}deg)` }}
+            style={{ transform: 'translate(-50%, -50%) rotate(0deg)' }}
           >
             <Wheel />
           </button>
