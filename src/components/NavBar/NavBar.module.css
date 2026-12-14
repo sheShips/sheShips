@@ -132,7 +132,11 @@
   position: relative;
   list-style: none;
   margin: 0;
-  padding: 0 8px 9px 8px;
+  padding: 0 8px;
+}
+
+.isOpen .tree {
+  padding-bottom: 9px;
 }
 
 /* the rail down the left, and a tick out to each file */

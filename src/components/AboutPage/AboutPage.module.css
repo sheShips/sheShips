@@ -36,6 +36,19 @@
   background: linear-gradient(180deg, rgba(11, 35, 49, 0), var(--deep-1) 82%);
 }
 
+.sunLayer {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+}
+
+.sunLayer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
 .wave {
   position: absolute;
   left: -12%;

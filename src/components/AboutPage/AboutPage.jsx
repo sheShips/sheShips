@@ -213,24 +213,24 @@ export default function AboutPage() {
         <section className={styles.hero}>
           <div className={styles.sky} aria-hidden="true" />
           <div className={styles.sea} aria-hidden="true">
+            <div className={`${styles.sunLayer} ${styles.wave1}`}>
+              <svg viewBox={WAVES[0].viewBox} preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <clipPath id="about-sun-clip">
+                    <path d={`${WAVES[0].d.split(' L1440,')[0]} L1440,-600 L0,-600 Z`} />
+                  </clipPath>
+                  <radialGradient id="about-sun-fill" cx="50%" cy="40%" r="60%">
+                    <stop offset="0" stopColor="#ffd8a3" />
+                    <stop offset="0.5" stopColor="#fdbc69" />
+                    <stop offset="1" stopColor="#ef7564" />
+                  </radialGradient>
+                </defs>
+                <circle cx={SUN.cx} cy={sunCy(WAVES[0].d)} r={SUN.r} fill="url(#about-sun-fill)" opacity={SUN.opacity} clipPath="url(#about-sun-clip)" />
+              </svg>
+            </div>
             {WAVES.map((wave) => (
               <div key={wave.key} className={`${styles.wave} ${styles[wave.key]}`}>
                 <svg viewBox={wave.viewBox} preserveAspectRatio="none" aria-hidden="true">
-                  {wave.key === 'wave1' ? (
-                    <>
-                      <defs>
-                        <clipPath id="about-sun-clip">
-                          <path d={`${wave.d.split(' L1440,')[0]} L1440,-600 L0,-600 Z`} />
-                        </clipPath>
-                        <radialGradient id="about-sun-fill" cx="50%" cy="40%" r="60%">
-                          <stop offset="0" stopColor="#ffd8a3" />
-                          <stop offset="0.5" stopColor="#fdbc69" />
-                          <stop offset="1" stopColor="#ef7564" />
-                        </radialGradient>
-                      </defs>
-                      <circle cx={SUN.cx} cy={sunCy(wave.d)} r={SUN.r} fill="url(#about-sun-fill)" opacity={SUN.opacity} clipPath="url(#about-sun-clip)" />
-                    </>
-                  ) : null}
                   <path d={wave.d} fill={wave.fill} fillOpacity={wave.opacity} />
                 </svg>
               </div>
